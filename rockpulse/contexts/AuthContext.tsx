@@ -20,6 +20,7 @@ export const AuthContextProvider = ({
   const [isLoading, setIsLoading] = useState(true);
   useEffect(() => {
     const role = localStorage.getItem("role");
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setRole(role as UserRole);
     setIsLoading(false);
   }, []);
