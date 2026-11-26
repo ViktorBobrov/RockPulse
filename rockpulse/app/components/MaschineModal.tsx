@@ -74,18 +74,22 @@ export default function MaschineModal({
 
   const closeModalWindow = () => setIsModalOpen(false);
   const [errorState, setErrorState] = useState<string | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
   const handleName = (e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) =>
     handleChange("name", e.target.value);
   const handleChangeEngine = (e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) =>
     handleChange("engine", Number(e.target.value));
   const handleChangeLoad = (e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) =>
     handleChange("load", Number(e.target.value));
-  const handleChangeHidraulic = (e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) =>
+  const handleChangeHydraulic = (e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) =>
     handleChange("hydraulic", Number(e.target.value));
   const handleChangeStatus = (e: React.ChangeEvent<HTMLSelectElement, HTMLSelectElement>) =>
     handleChange("status", e.target.value as MachineStatus);
+
   const editAddMashine = async () => {
+    if (isSaving) return;
     if (!validate()) return;
+    setIsSaving(true);
     if (editingCard) {
       // РЕДАКТИРОВАНИЕ
       try {
@@ -104,6 +108,8 @@ export default function MaschineModal({
         });
       } catch {
         setErrorState("Произошла ошибка при редактировании машины");
+      } finally {
+        setIsSaving(false);
       }
     } else {
       // ДОБАВЛЕНИЕ
@@ -129,6 +135,8 @@ export default function MaschineModal({
         closeModalWindow();
       } catch {
         setErrorState("Произошла ошибка при добавлении машины");
+      } finally {
+        setIsSaving(false);
       }
     }
   };
@@ -195,7 +203,7 @@ export default function MaschineModal({
             }`}
             type="number"
             value={form.hydraulic}
-            onChange={handleChangeHidraulic}
+            onChange={handleChangeHydraulic}
           />
 
           {errors.hydraulic && <span className="text-xs text-red-400">{errors.hydraulic}</span>}
@@ -228,9 +236,10 @@ export default function MaschineModal({
         </button>
         <button
           onClick={editAddMashine}
-          className="mt-2 w-full rounded-lg bg-amber-500 px-4 py-2 text-slate-900 hover:bg-amber-400"
+          disabled={isSaving}
+          className="mt-2 w-full rounded-lg bg-amber-500 px-4 py-2 text-slate-900 hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-amber-500"
         >
-          Сохранить
+          {isSaving ? "Сохранение..." : "Сохранить"}
         </button>
       </div>
     </div>

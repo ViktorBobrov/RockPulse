@@ -13,9 +13,9 @@ export const CardContext = createContext(
     loading: boolean;
     selectedId: number | null;
     setSelectedId: Dispatch<SetStateAction<number | null>>;
-    addCard: (maсhine: Card) => Promise<void>;
+    addCard: (machine: Card) => Promise<void>;
     loadError: string | null;
-    updateCard: (maсhine: Card) => Promise<void>;
+    updateCard: (machine: Card) => Promise<void>;
     deleteCard: (id: number) => Promise<void>;
   },
 );
@@ -29,9 +29,9 @@ export const CardContextProvider = ({
   const cards = data ?? [];
   const [selectedId, setSelectedId] = useState<number | null>(null);
 
-  const addCard = async (maсhine: Card) => {
-    await createMachine(maсhine);
-    setData((prev) => [...(prev ?? []), maсhine]);
+  const addCard = async (machine: Card) => {
+    await createMachine(machine);
+    setData((prev) => [...(prev ?? []), machine]);
   };
   const updateCard = async (machine: Card) => {
     await updateMachine(machine);
