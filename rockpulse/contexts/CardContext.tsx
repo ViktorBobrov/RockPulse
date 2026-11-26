@@ -25,7 +25,7 @@ export const CardContextProvider = ({
 }: {
   children: React.ReactNode | React.ReactNode[];
 }) => {
-  const { data, setData, error, loading } = useFetch<Card[]>("/api/machines");
+  const { data, setData, error, loading } = useFetch<Card[]>("/api/machines", 2);
   const cards = data ?? [];
   const [selectedId, setSelectedId] = useState<number | null>(null);
 
