@@ -86,6 +86,16 @@ export default function MaschineModal({
   const handleChangeStatus = (e: React.ChangeEvent<HTMLSelectElement, HTMLSelectElement>) =>
     handleChange("status", e.target.value as MachineStatus);
 
+  const resetForm = () => {
+    setForm({
+      name: "",
+      hydraulic: 0,
+      engine: 0,
+      load: 0,
+      status: MachineStatus.WORK,
+    });
+  };
+
   const editAddMashine = async () => {
     if (isSaving) return;
     if (!validate()) return;
@@ -99,13 +109,7 @@ export default function MaschineModal({
         });
         setEditingCard(null);
         closeModalWindow();
-        setForm({
-          name: "",
-          hydraulic: 0,
-          engine: 0,
-          load: 0,
-          status: MachineStatus.WORK,
-        });
+        resetForm();
       } catch {
         setErrorState("Произошла ошибка при редактировании машины");
       } finally {
@@ -123,13 +127,7 @@ export default function MaschineModal({
           status: form.status,
           position: { x: 0, y: 0 },
         });
-        setForm({
-          name: "",
-          hydraulic: 0,
-          engine: 0,
-          load: 0,
-          status: MachineStatus.WORK,
-        });
+        resetForm();
 
         setEditingCard(null);
         closeModalWindow();

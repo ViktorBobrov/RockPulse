@@ -80,6 +80,9 @@ export async function PUT(request: Request) {
 export async function DELETE(request: Request) {
   try {
     const body = await request.json();
+    if (!body || !Number.isInteger(body.id)) {
+      return NextResponse.json({ error: "Неверные данные" }, { status: 400 });
+    }
     const index = machines.findIndex((machine) => machine.id === body.id);
 
     if (index === -1) {
